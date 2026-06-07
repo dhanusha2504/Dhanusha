@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhanusha Yesudhas, Ph.D. — Bioinformatics Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #0a7c6e;
+    --teal-light: #e6f4f2;
+    --teal-mid: #c2e0db;
+    --ink: #1a1a2e;
+    --ink-soft: #3d4054;
+    --muted: #6e7080;
+    --border: #dde2e8;
+    --bg: #f8f9fa;
+    --white: #ffffff;
+    --accent: #c84b31;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--teal); }
+  .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--ink-soft); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 5rem 2rem 4rem;
+    display: flex; justify-content: center;
+  }
+  .hero-inner {
+    max-width: 860px; width: 100%;
+    display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal);
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.75rem; border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .hero-subtitle {
+    color: var(--teal);
+    font-size: 0.95rem; font-weight: 500;
+    margin-bottom: 1.25rem;
+  }
+  .hero-desc {
+    color: var(--ink-soft); font-size: 0.9rem; max-width: 560px; line-height: 1.7;
+    margin-bottom: 1.75rem;
+  }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-bottom: 2rem;
+  }
+  .stat { text-align: center; }
+  .stat-n { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--teal); line-height: 1; }
+  .stat-l { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+  .hero-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.55rem 1.25rem; border-radius: 6px; font-size: 0.83rem; font-weight: 600;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: #085e52; }
+  .btn-outline { background: transparent; color: var(--ink-soft); border: 1.5px solid var(--border); }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+  .hero-badge-wrap {
+    background: var(--teal-light);
+    border: 1px solid var(--teal-mid);
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+    min-width: 190px; align-self: flex-start;
+  }
+  .badge-item { font-size: 0.8rem; color: var(--ink-soft); display: flex; align-items: center; gap: 0.5rem; }
+  .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 860px; margin: 0 auto; padding: 0 2rem 5rem; }
+
+  section { padding-top: 3.5rem; }
+
+  .section-header {
+    display: flex; align-items: baseline; gap: 1rem;
+    margin-bottom: 1.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--teal);
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem; color: var(--ink);
+  }
+  .section-count {
+    font-size: 0.75rem; color: var(--muted); font-weight: 500;
+    background: var(--border); border-radius: 100px;
+    padding: 0.1rem 0.55rem;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+  .skill-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .skill-card:hover { box-shadow: 0 4px 16px rgba(10,124,110,0.08); border-color: var(--teal-mid); }
+  .skill-cat { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.5rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tag {
+    background: var(--teal-light); color: var(--teal);
+    font-size: 0.72rem; font-weight: 500;
+    padding: 0.2rem 0.6rem; border-radius: 4px;
+  }
+  .tag.neutral { background: var(--bg); color: var(--ink-soft); }
+
+  /* ── EXPERIENCE ── */
+  .exp-item { display: grid; grid-template-columns: 1fr; gap: 0; margin-bottom: 2.5rem; }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+  .exp-title { font-weight: 700; font-size: 0.97rem; color: var(--ink); }
+  .exp-org { color: var(--teal); font-weight: 600; font-size: 0.87rem; }
+  .exp-meta { font-size: 0.78rem; color: var(--muted); text-align: right; }
+  .exp-location { font-size: 0.78rem; color: var(--muted); }
+  .exp-section-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--teal); margin: 0.9rem 0 0.4rem;
+  }
+  .exp-item ul { padding-left: 1.1rem; }
+  .exp-item li { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.65; margin-bottom: 0.35rem; }
+  .exp-item li strong { color: var(--ink); font-weight: 600; }
+  .exp-divider { border: none; border-top: 1px solid var(--border); margin: 0 0 2.5rem; }
+
+  /* ── PUBLICATIONS ── */
+  .pub-item { border-left: 3px solid var(--teal-mid); padding-left: 1rem; margin-bottom: 1.25rem; }
+  .pub-item:hover { border-color: var(--teal); }
+  .pub-title { font-size: 0.9rem; font-weight: 600; color: var(--ink); line-height: 1.45; margin-bottom: 0.2rem; }
+  .pub-meta { font-size: 0.78rem; color: var(--muted); }
+  .pub-meta em { color: var(--teal); font-style: normal; font-weight: 500; }
+
+  /* ── AWARDS TABLE ── */
+  .awards-table { width: 100%; border-collapse: collapse; }
+  .awards-table th { text-align: left; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--border); }
+  .awards-table td { font-size: 0.88rem; color: var(--ink-soft); padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .awards-table td:first-child { color: var(--teal); font-weight: 700; font-family: 'DM Serif Display', serif; font-size: 1rem; white-space: nowrap; }
+  .awards-table td strong { color: var(--ink); font-weight: 600; display: block; }
+
+  /* ── SERVICE ── */
+  .service-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem; }
+  .service-item {
+    background: var(--white); border: 1px solid var(--border); border-radius: 8px;
+    padding: 0.9rem 1.1rem; font-size: 0.86rem; color: var(--ink-soft);
+  }
+  .service-item strong { display: block; color: var(--ink); font-size: 0.88rem; margin-bottom: 0.15rem; }
+
+  /* ── EDUCATION ── */
+  .edu-item { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+  .edu-degree { font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+  .edu-inst { font-size: 0.84rem; color: var(--teal); margin-top: 0.15rem; }
+  .edu-year { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+
+  /* ── CERTS ── */
+  .cert-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .cert-tag { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.9rem; font-size: 0.82rem; color: var(--ink-soft); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2rem;
+    font-size: 0.78rem; color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: var(--white);
+  }
+  footer a { color: var(--teal); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-badge-wrap { display: none; }
+    .hero-stats { gap: 1.25rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    .page { padding: 0 1rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">DY</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Postdoctoral Fellow · NCI/NIH</div>
+      <h1>Dhanusha Yesudhas,<br><em>Ph.D.</em></h1>
+      <p class="hero-subtitle">Bioinformatics Scientist · Cancer Genomics · Single-Cell Multi-Omics</p>
+      <p class="hero-desc">
+        7+ years building NGS pipelines and large-scale multi-omics analyses in cancer genomics and translational oncology.
+        Deep expertise in somatic/germline variant calling, scRNA-seq, structural variants, mutational signatures,
+        and tumor immune microenvironment characterization.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-n">22</div><div class="stat-l">Publications</div></div>
+        <div class="stat"><div class="stat-n">14</div><div class="stat-l">H-Index</div></div>
+        <div class="stat"><div class="stat-n">1,800+</div><div class="stat-l">Tumor Samples</div></div>
+        <div class="stat"><div class="stat-n">50+</div><div class="stat-l">Multi-Omics Sets</div></div>
+      </div>
+      <div class="hero-links">
+        <a href="mailto:dhanusha2504@gmail.com" class="btn btn-primary">✉ Contact</a>
+        <a href="https://scholar.google.com/citations?user=v8JkZS4AAAAJ&hl=en&authuser=1" target="_blank" class="btn btn-outline">Google Scholar ↗</a>
+        <a href="https://www.linkedin.com/in/dhanusha-yesudhas-a6b61277/" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="hero-badge-wrap">
+      <div class="badge-item"><div class="badge-dot"></div>Maryland, USA</div>
+      <div class="badge-item"><div class="badge-dot"></div>Open to Remote</div>
+      <div class="badge-item"><div class="badge-dot"></div>Open to Relocation</div>
+      <div class="badge-item"><div class="badge-dot"></div>NIH Mentor Award 2023</div>
+      <div class="badge-item"><div class="badge-dot"></div>AACR Member</div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header">
+      <h2 class="section-title">Technical Skills</h2>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-cat">NGS & Variant Analysis</div>
+        <div class="skill-tags">
+          <span class="tag">GATK</span><span class="tag">DRAGEN</span><span class="tag">Mutect2</span>
+          <span class="tag">JaBbA</span><span class="tag">ShatterSeek</span><span class="tag">AmpliconSuite</span>
+          <span class="tag">SigProfilerAssignment</span><span class="tag">MutationalPatterns</span>
+          <span class="tag">STAR</span><span class="tag">SALMON</span><span class="tag">WGS</span><span class="tag">WES</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-cat">Single-Cell & Transcriptomics</div>
+        <div class="skill-tags">
+          <span class="tag">Seurat</span><span class="tag">Scanpy</span><span class="tag">Monocle</span>
+          <span class="tag">RNAvelocity</span><span class="tag">CellChat</span><span class="tag">inferCNV</span>
+          <span class="tag">ASpli</span><span class="tag">SpliceWiz</span><span class="tag">leafcutter</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-cat">Epigenomics</div>
+        <div class="skill-tags">
+          <span class="tag">ChIP-seq</span><span class="tag">ATAC-seq</span>
+          <span class="tag">Peak Calling</span><span class="tag">Chromatin Accessibility</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-cat">Machine Learning & Statistics</div>
+        <div class="skill-tags">
+          <span class="tag">Scikit-learn</span><span class="tag">caret</span><span class="tag">glmnet</span>
+          <span class="tag">GWAS</span><span class="tag">GSEA</span><span class="tag">Ensemble Learning</span>
+          <span class="tag">Multivariate Modeling</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-cat">Programming & Infrastructure</div>
+        <div class="skill-tags">
+          <span class="tag">R / Bioconductor</span><span class="tag">Python</span><span class="tag">Bash</span>
+          <span class="tag">HPC (SLURM/PBS)</span><span class="tag">Docker</span><span class="tag">Singularity</span>
+          <span class="tag">Git</span><span class="tag">Globus</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header">
+      <h2 class="section-title">Experience</h2>
+    </div>
+
+    <!-- NCI/NIH -->
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Postdoctoral Research Fellow</div>
+          <div class="exp-org">National Cancer Institute / NIH</div>
+          <div class="exp-location">Maryland, USA</div>
+        </div>
+        <div class="exp-meta">July 2022 – Present</div>
+      </div>
+
+      <div class="exp-section-label">NGS Pipeline Development & Variant Analysis</div>
+      <ul>
+        <li>Developed somatic and germline variant calling pipelines (GATK, DRAGEN, Mutect2) across <strong>&gt;1,800 tumor samples</strong>, enabling robust detection of coding and noncoding mutations in solid cancers.</li>
+        <li>Built custom WGS/WES pipelines for structural variant detection — including ecDNA amplification (AmpliconSuite), gene fusions, and chromosomal rearrangements (JaBbA, ShatterSeek) — across diverse solid tumor types.</li>
+        <li>Applied mutational signature analysis (SigProfilerAssignment, MutationalPatterns, MutationTimeR) to characterize genome-wide mutational processes and reconstruct tumor evolutionary timelines across multi-cohort datasets.</li>
+      </ul>
+
+      <div class="exp-section-label">Single-Cell RNA-seq & Tumor Microenvironment</div>
+      <ul>
+        <li>Performed end-to-end scRNA-seq analysis (QC, normalization, clustering, cell-type annotation, trajectory inference) using Seurat, Scanpy, and Monocle across multiple solid tumor types.</li>
+        <li>Applied CellChat to reconstruct ligand-receptor signaling networks within the TME, identifying immune evasion axes and candidate immunotherapy targets.</li>
+        <li>Used inferCNV to detect copy number alterations from single-cell data, enabling malignant cell identification and tumor subclone characterization.</li>
+        <li>Traced T cell differentiation and exhaustion trajectories using RNAvelocity and Monocle.</li>
+      </ul>
+
+      <div class="exp-section-label">Multi-Omics Integration & Collaboration</div>
+      <ul>
+        <li>Integrated <strong>50+ large-scale multi-omics datasets</strong> (WGS, RNA-seq, scRNA-seq, CNV) to identify immune-regulatory factors in solid cancers.</li>
+        <li>Conducted GWAS linking mutational signatures to copy number alterations using supervised and ensemble ML models (R/Python).</li>
+        <li>Deployed Docker and Singularity containers for reproducible HPC-based analyses.</li>
+        <li>Mentored 4 undergraduate/intern researchers; received <strong>NIH Summer Research Mentor Award (2023)</strong>.</li>
+      </ul>
+    </div>
+    <hr class="exp-divider">
+
+    <!-- IIT Madras PI -->
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Principal Investigator (Independent Research)</div>
+          <div class="exp-org">Indian Institute of Technology Madras, Dept. of Biotechnology</div>
+          <div class="exp-location">Chennai, India</div>
+        </div>
+        <div class="exp-meta">July 2020 – June 2022</div>
+      </div>
+      <ul>
+        <li>Independently secured <strong>ICMR/DHR-HRD Young Scientist Grant (2020)</strong>; led scRNA-seq project on glioblastoma multiforme tumor heterogeneity (first-author publication in <em>Genes</em>, 2022).</li>
+        <li>Led molecular dynamics simulation studies of SARS-CoV-2 spike protein–ACE2 conformational dynamics (2 peer-reviewed publications).</li>
+        <li>Supervised junior researchers; contributed to 2 book chapters and multiple grant reports.</li>
+      </ul>
+    </div>
+    <hr class="exp-divider">
+
+    <!-- IIT Madras RA -->
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Research Associate</div>
+          <div class="exp-org">Indian Institute of Technology Madras</div>
+          <div class="exp-location">Chennai, India</div>
+        </div>
+        <div class="exp-meta">April 2018 – July 2020</div>
+      </div>
+      <ul>
+        <li>Developed supervised ML classification pipelines to identify disease-causing mutations in DNA-binding proteins.</li>
+        <li>Applied MD simulation to study intrinsically disordered protein dynamics in protein-RNA complexes (2 publications).</li>
+      </ul>
+    </div>
+    <hr class="exp-divider">
+
+    <!-- Ajou -->
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Doctoral Researcher</div>
+          <div class="exp-org">Ajou University, Dept. of Molecular Science & Technology</div>
+          <div class="exp-location">Seoul, South Korea</div>
+        </div>
+        <div class="exp-meta">Feb 2013 – Feb 2018</div>
+      </div>
+      <ul>
+        <li>Conducted molecular dynamics simulation of protein-DNA and protein-ligand complexes; 4+ peer-reviewed publications.</li>
+        <li>Applied structure-based drug discovery: docking, pharmacophore modeling, virtual screening for Toll-Like Receptors.</li>
+        <li><em>Brain Korea (BK) 21 Graduate Scholarship recipient.</em></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="section-header">
+      <h2 class="section-title">Selected Publications</h2>
+      <span class="section-count">22 total · H-index 14 · i10-index 16</span>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-title">Tumor heterogeneity and molecular characteristics of glioblastoma revealed by single-cell RNA-Seq analysis.</div>
+      <div class="pub-meta"><strong>Yesudhas D</strong> et al. &nbsp;·&nbsp; <em>Genes</em>, 2022</div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-title">Identification of potential driver mutations in glioblastoma using machine learning.</div>
+      <div class="pub-meta">Pandey M, Anoosha P, <strong>Yesudhas D</strong>, Gromiha MM &nbsp;·&nbsp; <em>Briefings in Bioinformatics</em>, 2022</div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-title">Evaluation of Sox2 binding affinities for distinct DNA patterns using steered molecular dynamics simulation.</div>
+      <div class="pub-meta"><strong>Yesudhas D</strong> et al. &nbsp;·&nbsp; <em>FEBS Open Bio</em>, 2017</div>
+    </div>
+
+    <p style="font-size:0.83rem; color:var(--muted); margin-top:1rem;">
+      Full publication list available on <a href="https://scholar.google.com/citations?user=v8JkZS4AAAAJ&hl=en&authuser=1" target="_blank" style="color:var(--teal);">Google Scholar ↗</a> &nbsp;·&nbsp; 4 book chapters &nbsp;·&nbsp; Academic Editor, <em>PLOS ONE</em>
+    </p>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards">
+    <div class="section-header">
+      <h2 class="section-title">Awards & Grants</h2>
+    </div>
+    <table class="awards-table">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Award</th>
+          <th>Institution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2023</td>
+          <td><strong>NIH Summer Research Mentor Award</strong></td>
+          <td>NIH, USA</td>
+        </tr>
+        <tr>
+          <td>2023</td>
+          <td><strong>Publication selected for IITM Tech Talk</strong></td>
+          <td>IIT Madras</td>
+        </tr>
+        <tr>
+          <td>2020</td>
+          <td><strong>Young Scientist Research Grant (ICMR/DHR-HRD)</strong></td>
+          <td>IIT Madras</td>
+        </tr>
+        <tr>
+          <td>2013</td>
+          <td><strong>Brain Korea (BK) 21 Graduate Scholarship</strong></td>
+          <td>Ajou University</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SERVICE -->
+  <section id="service">
+    <div class="section-header">
+      <h2 class="section-title">Service & Leadership</h2>
+    </div>
+    <div class="service-grid">
+      <div class="service-item"><strong>Academic Editor</strong>PLOS ONE</div>
+      <div class="service-item"><strong>Judge</strong>NIH Postbac Poster Presentation (2023, 2025)</div>
+      <div class="service-item"><strong>Judge</strong>NIH Graduate Student Research Symposium (2024)</div>
+      <div class="service-item"><strong>Member</strong>AACR — American Association for Cancer Research</div>
+      <div class="service-item"><strong>Member</strong>ICIS — International Cytokine & Interferon Society</div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-header">
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">Ph.D., Medical Science (Computational Biology)</div>
+        <div class="edu-inst">Ajou University, Seoul, South Korea</div>
+      </div>
+      <div class="edu-year">2013 – 2018</div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">M.Tech, Bioinformatics</div>
+        <div class="edu-inst">Karunya Institute of Science & Technology, India</div>
+      </div>
+      <div class="edu-year">2011</div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">B.Tech, Bioinformatics</div>
+        <div class="edu-inst">Karunya Institute of Science & Technology, India</div>
+      </div>
+      <div class="edu-year">2009</div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs">
+    <div class="section-header">
+      <h2 class="section-title">Certifications</h2>
+    </div>
+    <div class="cert-list">
+      <span class="cert-tag">Biostatistics (FAES/NIH)</span>
+      <span class="cert-tag">Statistical Analysis on Research Data</span>
+      <span class="cert-tag">Deep Learning</span>
+      <span class="cert-tag">Pathway Analysis</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Dhanusha Yesudhas, Ph.D. &nbsp;·&nbsp; Bioinformatics Scientist &nbsp;·&nbsp; Maryland, USA</p>
+  <p style="margin-top:0.4rem;">
+    <a href="mailto:dhanusha2504@gmail.com">Email</a> &nbsp;·&nbsp;
+    <a href="https://scholar.google.com/citations?user=v8JkZS4AAAAJ&hl=en&authuser=1" target="_blank">Google Scholar</a> &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/dhanusha-yesudhas-a6b61277/" target="_blank">LinkedIn</a>
+  </p>
+  <p style="margin-top:0.75rem; color:#aab;">Built with GitHub Pages</p>
+</footer>
+
+</body>
+</html>
